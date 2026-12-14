@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "Ingeniería Estudio 2026–2027",
+  "short_name": "Ingeniería",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#090e0c",
+  "theme_color": "#090e0c",
+  "lang": "es-CL",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
