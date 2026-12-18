@@ -7,7 +7,7 @@ const eq=(id,fragment)=>assert(cases.find(r=>r[1]===id)[8].some(([formula])=>for
 const approx=(a,b,t)=>assert(Math.abs(a-b)<t,`${a} vs ${b}`);
 assert.equal(cases.length,58);
 assert.equal(new Set(cases.map(c=>c[1])).size,58);
-assert.equal(require('node:crypto').createHash('sha256').update(JSON.stringify(cases.slice(0,22))).digest('hex'), 'c986ed61c181ea07c44136e0934d4d46bda0bc9bac448700d8d548972852c429', 'los 22 casos de la rama anterior no cambiaron');
+assert.equal(require('node:crypto').createHash('sha256').update(JSON.stringify(cases.slice(0,22))).digest('hex'), '26a2fffc1b37aa2d56f192fa4d08f7b6ab10783c800da6e36897f257ac78fb7d', 'huella de los primeros 22 casos tras corregir las lecturas de Bayes y arrepentimiento');
 for(const [id,[semester,,slug]] of Object.entries(courses)){
  assert.equal(cases.filter(c=>c[0]===id).length,id==='LOG'?2:8);
  assert(id==='LOG'?semester===0&&!slug:[5,6].includes(semester)&&slug);
@@ -21,6 +21,18 @@ for(const [,attrs,js] of index.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/g))
 assert(index.includes('src="./industrial.js"'));
 assert(index.includes('data-tab="industrial"'));
 assert(index.includes('window.IndustrialStudy.render(v)'));
+
+// Coverage checks for the four specific speech omissions from the audit.
+const speech=(id,i)=>cases.find(c=>c[1]===id)[8][i][1];
+for(const [id,i,parts] of [
+ ['bayes',0,['sesenta por cero coma cero dos','cuarenta por cero coma cero cinco','cero coma cero treinta y dos']],
+ ['bayes',1,['intersección','cero coma cero veinte dividido por cero coma cero treinta y dos','cero coma seiscientos veinticinco']],
+ ['arrepentimiento',0,['cero y cuatro','ocho y cero','tres y uno']],
+ ['certeza-concava',1,['cincuenta y ocho menos cuarenta y nueve']],
+ ['capacidad-descentrada',0,['diez coma seis menos nueve coma cuatro','seis por cero coma uno']],
+ ['capacidad-descentrada',1,['diez coma seis menos diez coma tres','diez coma tres menos nueve coma cuatro','tres por cero coma uno']]
+])for(const part of parts)assert(speech(id,i).includes(part),id+': '+part);
+assert(cases.find(c=>c[1]==='recta-residuos')[3].includes('tensiones eléctricas'));
 
 // Independent recalculations and counterexamples.
 const vertex=[[0,0],[4,0],[0,3],[10/3,4/3]];
@@ -92,4 +104,4 @@ for(const target of [0,1,1000,1e8]){
  const t=target+1;assert(t>=0&&t-t<=1&&2*t>target);
 }
 eq('diagnostico-lp','Z = x + y = 2t');
-console.log('58 ejercicios: estructura y lecturas verificadas; 22 ejercicios originales cotejados y conservados.');
+console.log('58 ejercicios: estructura y lecturas verificadas; 22 ejercicios iniciales cotejados; lecturas puntuales corregidas.');

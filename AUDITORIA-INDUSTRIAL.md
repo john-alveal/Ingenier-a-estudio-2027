@@ -2,10 +2,18 @@
 
 **Estado:** candidato en `desarrollo/industrial-auditoria`. No se fusionó con `main`, no se desplegó y no se autorizó publicar.
 
+## Correcciones después de la primera auditoría independiente
+
+- Base de comparación: [candidato con 58 ejercicios revisado anteriormente](https://github.com/john-alveal/Ingenier-a-estudio-2027/commit/72482d323088f2d233eb3ac45d366a59b38e50c3). Esta revisión mantiene los 58 ejercicios, las 124 expresiones y sus soluciones. No requiere cambiar `main`, publicar ni integrar cambios de Claude.
+- **Corrector:** se distingue qué incógnita pide el entrenador fijo, el ejercicio generado y el banco por ramo. Se aceptan los números sin etiqueta si el campo ya identifica la magnitud, la coma decimal y las fracciones con espacios alrededor de la barra. Se rechazan números partidos, unidades incompatibles y etiquetas ajenas a la pregunta. En trigonometría se acepta `opuesto = 10 m`, la forma enseñada. En MA1101 se admite `x = 5`, no `y = 5`. En el banco se mantiene la aproximación a seis o más decimales cuando el enunciado la permite.
+- **Lectura y precisión:** se restituyeron operandos omitidos de Bayes, arrepentimiento, equivalente cierto y capacidad de proceso. Se distinguió un evento imposible de uno posible de probabilidad cero en una distribución continua. Se usa «tensión eléctrica» para magnitudes expresadas en voltios.
+- **Repetición de pruebas:** `node audit-industrial.cjs`, `node audit-ampliacion.cjs` y `node audit-estad-proy.cjs`. `CHROMIUM_PATH=/ruta/a/chromium python audit-browser.py` prueba las tres rutas de corrección por interfaz y comprueba que los 20 ejercicios fijos y las respuestas registradas del banco de 276 preguntas sigan siendo aceptables. Esto último comprueba compatibilidad del corrector con el banco, no la exactitud académica de las 276 soluciones. La prueba también verifica navegación, recarga sin conexión y envío de las 124 lecturas a un motor de voz simulado, en tres anchos.
+- **Pendiente:** contrastar los programas detallados, ampliar ejercicios de negociación y coordinación de equipos de IN3101, revisar de forma independiente la lectura semántica de todas las ecuaciones y probar la pronunciación real en Safari del iPhone. La prueba con Safari sigue expresamente pendiente. No hay autorización de despliegue.
+
 ## Resumen y alcance
 
 - Punto de partida de esta entrega: `bc8faf5d548d0a0147d2efb63a10cd15585bf410` (22 ejercicios). Base publicada: `ab057444c5007d20425fd8bc1fb9b71d0201a717`.
-- Se añadieron 36 ejercicios originales, seis por cada uno de los seis ramos que aún tenían solo dos. El banco queda en **58 ejercicios**, con ocho por cada uno de los siete ramos disciplinares de tercero y dos de lógica transversal. Los 22 previos no cambiaron.
+- Se añadieron 36 ejercicios originales, seis por cada uno de los seis ramos que aún tenían solo dos. El banco queda en **58 ejercicios**, con ocho por cada uno de los siete ramos disciplinares de tercero y dos de lógica transversal. Los 22 previos no cambiaron en esa ampliación; las correcciones posteriores de lectura se indican arriba.
 - Cada caso comienza con un error plausible para discutir. La resolución enseña qué hacer, por qué el método sirve, dónde está el error, cómo verificar y dónde se usa el método en ingeniería. Cada expresión tiene lectura escrita en castellano y botón de lectura en voz alta.
 - El selector presenta el título completo por ramo. Anterior y Siguiente permiten recorrer los ejercicios sin salir de la pizarra. Se conserva el borrador por ejercicio durante la sesión; no hay calificación automática del texto ni envío de respuestas al servidor.
 - El banco es una preparación original para el tramo disciplinar de quinto y sexto semestre. No es una reproducción de controles, un programa de estudios certificado ni cobertura de electivos y semestres superiores.
