@@ -5,10 +5,11 @@ const {courses,cases}=globalThis.IndustrialStudy;
 const index=fs.readFileSync('index.html','utf8');
 const eq=(id,fragment)=>assert(cases.find(r=>r[1]===id)[8].some(([formula])=>formula.includes(fragment)),id);
 const approx=(a,b,t)=>assert(Math.abs(a-b)<t,`${a} vs ${b}`);
-assert.equal(cases.length,22);
-assert.equal(new Set(cases.map(c=>c[1])).size,22);
+assert.equal(cases.length,58);
+assert.equal(new Set(cases.map(c=>c[1])).size,58);
+assert.equal(require('node:crypto').createHash('sha256').update(JSON.stringify(cases.slice(0,22))).digest('hex'), 'c986ed61c181ea07c44136e0934d4d46bda0bc9bac448700d8d548972852c429', 'los 22 casos de la rama anterior no cambiaron');
 for(const [id,[semester,,slug]] of Object.entries(courses)){
- assert.equal(cases.filter(c=>c[0]===id).length,id==='IN3171'?8:2);
+ assert.equal(cases.filter(c=>c[0]===id).length,id==='LOG'?2:8);
  assert(id==='LOG'?semester===0&&!slug:[5,6].includes(semester)&&slug);
 }
 for(const c of cases){
@@ -91,4 +92,4 @@ for(const target of [0,1,1000,1e8]){
  const t=target+1;assert(t>=0&&t-t<=1&&2*t>target);
 }
 eq('diagnostico-lp','Z = x + y = 2t');
-console.log('22 ejercicios: estructura, fórmulas, soluciones y contraejemplos cotejados.');
+console.log('58 ejercicios: estructura y lecturas verificadas; 22 ejercicios originales cotejados y conservados.');

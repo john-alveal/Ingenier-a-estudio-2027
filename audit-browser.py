@@ -25,10 +25,14 @@ with sync_playwright() as p:
   assert not menu.is_visible()
   assert page.get_by_role('heading',name='Ingeniería Civil Industrial').is_visible()
   count=0; expressions=0
+  picker=page.locator('#industrial-case-picker')
   for code in ['IN3171','IN3101','IN3141','IN3272','IN3221','IN3242','IN3301','LOG']:
    page.locator(f'[data-industrial-course="{code}"]').click()
-   for i in range(page.locator("[data-industrial-case]").count()):
-    page.locator(f'[data-industrial-case="{i}"]').click()
+   assert page.locator('[data-industrial-delta="-1"]').is_disabled()
+   for i in range(picker.locator("option").count()):
+    if i:
+     picker.select_option(str(i))
+     assert page.evaluate('document.activeElement.id')=='industrial-case-title'
     assert page.locator('#industrial-case-title').is_visible()
     page.locator('#industrial-solution summary').click()
     f=page.locator('.industrial-equations .formula'); audio=page.locator('[data-industrial-read]')
@@ -37,14 +41,16 @@ with sync_playwright() as p:
      assert audio.nth(j).is_visible()
      audio.nth(j).click()
      speech=page.evaluate('window.labUtterances.at(-1)')
-     assert speech['lang']=='es-CL' and len(speech['text'])>20
+     expected=audio.nth(j).locator('..').locator('p').nth(1).inner_text().removeprefix('La ecuación dice: ').strip()
+     assert speech['lang']=='es-CL' and speech['text']==expected
     expressions+=f.count()
     assert page.locator('body').evaluate('(b)=>b.scrollWidth <= innerWidth+1')
     count+=1
-  assert count==22 and expressions==47
+  assert count==58 and expressions==124
   page.locator('[data-industrial-course="IN3141"]').click()
   draft=page.locator('#industrial-draft'); draft.fill('Comparar dentro de las piezas defectuosas.')
-  page.locator('[data-industrial-case="1"]').click(); page.locator('[data-industrial-case="0"]').click()
+  page.locator('[data-industrial-delta="1"]').click(); assert picker.input_value()=='1'
+  page.locator('[data-industrial-delta="-1"]').click(); assert picker.input_value()=='0'
   assert draft.input_value().startswith('Comparar')
   page.locator('#industrial-solution summary').click()
   assert 'P(B | D)' in page.locator('.industrial-equations').inner_text()
