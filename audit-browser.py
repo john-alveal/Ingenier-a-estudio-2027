@@ -27,7 +27,7 @@ with sync_playwright() as p:
   count=0; expressions=0
   for code in ['IN3171','IN3101','IN3141','IN3272','IN3221','IN3242','IN3301','LOG']:
    page.locator(f'[data-industrial-course="{code}"]').click()
-   for i in [0,1]:
+   for i in range(page.locator("[data-industrial-case]").count()):
     page.locator(f'[data-industrial-case="{i}"]').click()
     assert page.locator('#industrial-case-title').is_visible()
     page.locator('#industrial-solution summary').click()
@@ -41,6 +41,7 @@ with sync_playwright() as p:
     expressions+=f.count()
     assert page.locator('body').evaluate('(b)=>b.scrollWidth <= innerWidth+1')
     count+=1
+  assert count==22 and expressions==47
   page.locator('[data-industrial-course="IN3141"]').click()
   draft=page.locator('#industrial-draft'); draft.fill('Comparar dentro de las piezas defectuosas.')
   page.locator('[data-industrial-case="1"]').click(); page.locator('[data-industrial-case="0"]').click()
